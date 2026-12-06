@@ -1,5 +1,5 @@
 
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent, MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -11,6 +11,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { UsersService } from 'app/services/users/users.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-modal-edit-users',
     imports: [FormsModule, MatDialogModule, MatButtonModule, MatSelectModule, MatIconModule, MatFormFieldModule, MatInputModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent, ReactiveFormsModule],
     templateUrl: './modal-edit-users.component.html',
@@ -59,7 +60,7 @@ export class ModalEditUsersComponent {
   getAllAdministrator() {
     this._userService.getAllAdministrator().subscribe({
       next: (res) => {
-        this.administratorsValues = res.users;
+        this.administratorsValues = res.data;
       },
       error: (err) => {
         console.error(err);
@@ -78,7 +79,7 @@ export class ModalEditUsersComponent {
           this.dialogRef.close(true);
         },
         error: (error) => {
-          const errorMessage = error.error?.result || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
+          const errorMessage = error.error?.message || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
           this._snackBar.open(errorMessage, 'Cerrar', { duration: 5000 });
         }
       });

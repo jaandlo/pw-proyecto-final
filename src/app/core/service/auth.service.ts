@@ -67,7 +67,7 @@ export class AuthService {
   getRoleInfoByToken(): { roleId: number, roleName: string } | undefined {
     try {
       const decodedToken: any = this.getAuthFromSessionStorage();
-      const roleId = decodedToken.rol_id;
+      const roleId = decodedToken?.rol_id;
       let roleName = '';
 
       if (roleId === 1) {
@@ -87,6 +87,8 @@ export class AuthService {
 
   logout() {
     sessionStorage.removeItem('token');
+    sessionStorage.removeItem('accessToken');
+    sessionStorage.removeItem('currentUser');
     this.router.navigate(['/authentication/signin'], {
       queryParams: {},
     });
@@ -112,12 +114,12 @@ export class AuthService {
 
   isAdminLogged() {
     const userInfo = this.getAuthFromSessionStorage();
-    return userInfo.rol_id === 1;
+    return userInfo?.rol_id === 1;
   }
 
   isUserLogged() {
     const userInfo = this.getAuthFromSessionStorage();
-    return userInfo.rol_id === 2;
+    return userInfo?.rol_id === 2;
   }
 
 }

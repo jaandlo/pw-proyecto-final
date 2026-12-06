@@ -1,5 +1,5 @@
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -27,6 +27,7 @@ export interface User {
 
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-users',
     imports: [
     BreadcrumbComponent,
@@ -125,7 +126,6 @@ export class UsersComponent implements OnInit {
       distinctUntilChanged()
     ).subscribe((value: any) => {
       this.userDefaultFilterSearch[filterKey] = value;
-      console.log(this.userDefaultFilterSearch);
       this.getAllUserByAdministrator({ ...this.userDefaultFilterSearch, [filterKey]: value });
     });
   }
@@ -134,8 +134,8 @@ export class UsersComponent implements OnInit {
     this.isLoading = true;
     this.userService.getAllUserByAdministrator(filters).subscribe({
       next: (response: any) => {
-        this.usersList = response.users;
-        this.dataSource.data = response.users;
+        this.usersList = response.data;
+        this.dataSource.data = response.data;
         this.dataSource.paginator = this.paginator;
         this.isLoading = false;
       },

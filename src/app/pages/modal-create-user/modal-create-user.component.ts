@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogModule, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 
@@ -13,6 +13,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-modal-create-user',
     imports: [FormsModule, MatDialogModule, MatButtonModule, MatSelectModule, MatIconModule, MatFormFieldModule, MatInputModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent, ReactiveFormsModule],
     templateUrl: './modal-create-user.component.html',
@@ -61,7 +62,7 @@ export class ModalCreateUserComponent implements OnInit {
   getAllAdministrator() {
     this._userService.getAllAdministrator().subscribe({
       next: (res) => {
-        this.administratorsValues = res.users;
+        this.administratorsValues = res.data;
       },
       error: (err) => {
         console.error(err);
@@ -98,7 +99,7 @@ export class ModalCreateUserComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (error) => {
-        const errorMessage = error.error?.result || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
+        const errorMessage = error.error?.message || 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
         this._snackBar.open(errorMessage, 'Cerrar', { duration: 5000 });
       }
     });

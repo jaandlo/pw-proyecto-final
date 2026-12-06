@@ -12,8 +12,7 @@ import {
   OnInit,
   Renderer2,
   HostListener,
-  OnDestroy,
-} from '@angular/core';
+  OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 // import { ROUTES } from './sidebar-items';
 // import { AuthService } from '@core';
 import { RouteInfo } from './sidebar.metadata';
@@ -26,6 +25,7 @@ import { AuthService } from 'app/core/service/auth.service';
 import { ROUTES } from './sidebar-items';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
@@ -118,7 +118,7 @@ export class SidebarComponent
   }
 
   ngOnInit() {
-    const rolAuthority = this._authService.getAuthFromSessionStorage().rol_id;
+    const rolAuthority = this._authService.getAuthFromSessionStorage()?.rol_id;
     this.sidebarItems = ROUTES.filter((sidebarItem) => sidebarItem?.rolAuthority.includes(rolAuthority) && sidebarItem?.active);
     this.initLeftSidebar();
     this.bodyTag = this._document.body;

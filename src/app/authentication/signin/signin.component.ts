@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '@core';
@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import Swal from 'sweetalert2';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-signin',
   templateUrl: './signin.component.html',
   styleUrls: ['./signin.component.scss'],
@@ -66,8 +67,6 @@ export class SigninComponent implements OnInit {
             // Guardar el token
             sessionStorage.setItem('accessToken', res.token);
   
-            // Mostrar en consola para depuración
-            console.log('Token recibido:', res.token);
   
             // Actualizar el usuario en AuthService
             this.authService.setToken(res.token);

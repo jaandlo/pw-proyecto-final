@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>Detalle del Proyecto: {{ project?.nombre }}</h2>
+
+<mat-dialog-content class="pt-2">
+  <div class="mb-3">
+    <p class="mb-1"><strong>Descripción:</strong> {{ project?.descripcion }}</p>
+    <p class="mb-1" *ngIf="project?.fecha_creacion">
+      <strong>Fecha de creación:</strong> {{ project.fecha_creacion | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+    <p class="mb-0" *ngIf="project?.administrador">
+      <strong>Administrador responsable:</strong> {{ project.administrador.nombre }} ({{ project.administrador.email }})
+    </p>
+  </div>
+
+  <mat-divider class="my-3"></mat-divider>
+
+  <div *ngIf="isAdmin" class="mb-3">
+    <h4 class="mb-2">Asignar Usuarios al Proyecto</h4>
+    <div class="d-flex align-items-center gap-2">
+      <mat-form-field appearance="outline" class="flex-grow-1 mb-0">
+        <mat-label>Seleccionar usuarios disponibles</mat-label>
+        <mat-select [(ngModel)]="selectedUserIds" multiple>
+          <mat-option *ngFor="let user of availableUsers" [value]="user.id">
+            {{ user.nombre }} ({{ user.email }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="assignSelectedUsers()"
+        [disabled]="!selectedUserIds.length"
+      >
+        Asignar
+      </button>
+    </div>
+    <small class="text-muted" *ngIf="availableUsers.length === 0">
+      No hay más usuarios disponibles para asignar.
+    </small>
+  </div>
+
+  <h4 class="mb-2">Usuarios Asignados ({{ project?.usuarios?.length || 0 }})</h4>
+
+  <div *ngIf="!project?.usuarios || project.usuarios.length === 0" class="text-muted py-2">
+    Este proyecto aún no tiene usuarios asignados.
+  </div>
+
+  <mat-list *ngIf="project?.usuarios?.length">
+    <mat-list-item *ngFor="let user of project.usuarios">
+      <div class="d-flex justify-content-between align-items-center w-100">
+        <div>
+          <strong>{{ user.nombre }}</strong> — <span class="text-muted">{{ user.email }}</span>
+        </div>
+        <button
+          *ngIf="isAdmin"
+          mat-icon-button
+          color="warn"
+          title="Retirar usuario del proyecto"
+          (click)="removeUser(user.id)"
+        >
+          <mat-icon>person_remove</mat-icon>
+        </button>
+      </div>
+    </mat-list-item>
+  </mat-list>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="closeModal()">Cerrar</button>
+</mat-dialog-actions>

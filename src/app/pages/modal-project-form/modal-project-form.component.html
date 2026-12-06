@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar Proyecto' : 'Crear Nuevo Proyecto' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="projectForm" class="d-flex flex-column gap-3 pt-2">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombre del proyecto</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Sistema de Inventario" />
+      <mat-error *ngIf="projectForm.get('nombre')?.hasError('required')">
+        El nombre es obligatorio
+      </mat-error>
+      <mat-error *ngIf="projectForm.get('nombre')?.hasError('minlength')">
+        Mínimo 3 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        rows="4"
+        formControlName="descripcion"
+        placeholder="Describe el alcance y objetivos del proyecto..."
+      ></textarea>
+      <mat-error *ngIf="projectForm.get('descripcion')?.hasError('required')">
+        La descripción es obligatoria
+      </mat-error>
+      <mat-error *ngIf="projectForm.get('descripcion')?.hasError('minlength')">
+        Mínimo 5 caracteres
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close [disabled]="isSubmitting">Cancelar</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="projectForm.invalid || isSubmitting"
+  >
+    {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

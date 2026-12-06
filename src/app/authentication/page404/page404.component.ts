@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-page404',
     templateUrl: './page404.component.html',
     styleUrls: ['./page404.component.scss'],

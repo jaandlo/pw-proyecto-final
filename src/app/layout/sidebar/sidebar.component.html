@@ -8,7 +8,7 @@
           <li class="sidebar-user-panel">
             <div class="user-panel">
               <div class=" image">
-                <img src="imagen de preferencia" class="img-circle user-img-circle" alt="User Image" />
+                <img src="assets/images/user/user1.jpg" class="img-circle user-img-circle" alt="User Image" />
               </div>
             </div>
             <div class="profile-usertitle">
@@ -22,7 +22,7 @@
             @if (sidebarItem.groupTitle === true) {
             <div class="header" [innerHTML]="sanitizeHtml(sidebarItem.title)"></div>
             }
-            @if (!sidebarItem.groupTitle;) {
+            @if (!sidebarItem.groupTitle) {
             <a [routerLink]="sidebarItem.class === '' ? [sidebarItem.path] : null" [ngClass]="[sidebarItem.class]"
               (click)="callToggleMenu($event, sidebarItem.submenu.length)" class="menu-top">
               <i [ngClass]="[sidebarItem.iconType]">{{sidebarItem.icon}}</i>

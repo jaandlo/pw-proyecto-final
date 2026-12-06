@@ -3,7 +3,7 @@ import {
   provideHttpClient,
   withInterceptorsFromDi,
 } from '@angular/common/http';
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { APP_ROUTE } from './app.routes';
 import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -14,10 +14,11 @@ import { FeatherModule } from 'angular-feather';
 import { allIcons } from 'angular-feather/icons';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { JwtInterceptor } from '@core/interceptor/jwt.interceptor';
+import { ErrorInterceptor } from '@core/interceptor/error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(APP_ROUTE),
     provideAnimations(),
     { provide: LocationStrategy, useClass: PathLocationStrategy },
@@ -37,6 +38,7 @@ export const appConfig: ApplicationConfig = {
       },
     },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     importProvidersFrom(FeatherModule.pick(allIcons)),
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimationsAsync(),

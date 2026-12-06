@@ -4,8 +4,7 @@ import {
   Inject,
   ElementRef,
   OnInit,
-  Renderer2,
-} from '@angular/core';
+  Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ConfigService } from '@config';
 // import { InConfiguration, AuthService } from '@core';
@@ -15,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from 'app/core';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
@@ -39,13 +39,13 @@ export class HeaderComponent implements OnInit {
     public readonly elementRef: ElementRef,
     private readonly configService: ConfigService,
     private readonly authService: AuthService,
-    private readonly router: Router
+    private readonly router: Router,
   ) {
-    this.userLogged = this.authService.getAuthFromSessionStorage().nombre;
-   }
+    this.userLogged = this.authService.getAuthFromSessionStorage()?.nombre;
+  }
 
-   userLogged: string | undefined = '';
-   
+  userLogged: string | undefined = '';
+
   ngOnInit() {
     // this.config = this.configService.configData;
     this.docElement = document.documentElement;
@@ -63,7 +63,7 @@ export class HeaderComponent implements OnInit {
   }
   mobileMenuSidebarOpen(event: Event, className: string) {
     const hasClass = (event.target as HTMLInputElement).classList.contains(
-      className
+      className,
     );
     if (hasClass) {
       this.renderer.removeClass(this.document.body, className);
@@ -84,7 +84,9 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  // logout() {
-  //   this.authService.logout();
-  // }
+  logout() {
+    this.authService.logout();
+    sessionStorage.clear();
+    localStorage.clear();
+  }
 }
